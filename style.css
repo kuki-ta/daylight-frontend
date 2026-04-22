@@ -1,0 +1,337 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  position: relative;
+  overflow: hidden;
+  transition: background 2s ease;
+}
+
+body.sky-night {
+  background: radial-gradient(ellipse at 60% 0%, #1a1a3e 0%, #0d0d1f 100%);
+}
+body.sky-predawn {
+  background: radial-gradient(ellipse at 60% 0%, #2d1b4e 0%, #1a1230 60%, #0f1528 100%);
+}
+body.sky-sunrise {
+  background: radial-gradient(ellipse at 80% 20%, #ffd080 0%, #ff8c60 30%, #c0607a 65%, #6040a0 100%);
+}
+body.sky-morning {
+  background: radial-gradient(ellipse at 90% -10%, #ffe8a0 0%, #f0d8ff 45%, #c8eaf8 100%);
+}
+body.sky-golden {
+  background: radial-gradient(ellipse at 80% 10%, #ffcc40 0%, #ff9040 40%, #e06080 80%, #8050a0 100%);
+}
+body.sky-dusk {
+  background: radial-gradient(ellipse at 70% 0%, #ff6040 0%, #c03070 35%, #602080 70%, #1a1040 100%);
+}
+
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.waves {
+  position: fixed;
+  bottom: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 2s ease;
+}
+
+body.sky-night .waves,
+body.sky-predawn .waves { opacity: 0.15; }
+body.sky-sunrise .waves { opacity: 0.25; }
+body.sky-morning .waves { opacity: 0.5; }
+body.sky-golden .waves { opacity: 0.3; }
+body.sky-dusk .waves { opacity: 0.2; }
+
+main {
+  border-radius: 28px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 380px;
+  margin: 24px;
+  position: relative;
+  z-index: 2;
+  transition: background 2s ease, border-color 2s ease, box-shadow 2s ease;
+}
+
+body.sky-night main,
+body.sky-predawn main {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+body.sky-sunrise main,
+body.sky-golden main,
+body.sky-dusk main {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+body.sky-morning main {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 60px rgba(80, 90, 130, 0.06);
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  transition: color 2s ease;
+}
+
+body.sky-night h1,
+body.sky-predawn h1 { color: #c4c8e8; }
+body.sky-sunrise h1,
+body.sky-golden h1,
+body.sky-dusk h1 { color: #fff0e0; }
+body.sky-morning h1 { color: #1a2830; }
+
+#search-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+#city-input {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 400;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  outline: none;
+  transition: background 2s ease, color 2s ease;
+}
+
+body.sky-night #city-input,
+body.sky-predawn #city-input {
+  background: rgba(255, 255, 255, 0.08);
+  color: #c4c8e8;
+}
+body.sky-sunrise #city-input,
+body.sky-golden #city-input,
+body.sky-dusk #city-input {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff0e0;
+}
+body.sky-morning #city-input {
+  background: rgba(245, 252, 255, 0.95);
+  color: #1a2830;
+}
+
+#city-input::placeholder { color: inherit; opacity: 0.5; }
+
+#search-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 22px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 2s ease, color 2s ease;
+}
+
+body.sky-night #search-btn,
+body.sky-predawn #search-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #c4c8e8;
+}
+body.sky-sunrise #search-btn,
+body.sky-golden #search-btn,
+body.sky-dusk #search-btn {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff0e0;
+}
+body.sky-morning #search-btn {
+  background: #1a2830;
+  color: #f8f4e8;
+}
+
+#hero-section {
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 2s ease, border-color 2s ease;
+}
+
+body.sky-night #hero-section,
+body.sky-predawn #hero-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.sky-sunrise #hero-section,
+body.sky-golden #hero-section,
+body.sky-dusk #hero-section {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+body.sky-morning #hero-section {
+  background: rgba(235, 248, 253, 0.50);
+  border: 1px solid rgba(180, 225, 240, 0.25);
+}
+
+#remaining-time {
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: color 2s ease;
+}
+
+body.sky-night #remaining-time,
+body.sky-predawn #remaining-time { color: #a0a8d0; }
+body.sky-sunrise #remaining-time { color: #ffe8c0; }
+body.sky-golden #remaining-time { color: #fff0d0; }
+body.sky-dusk #remaining-time { color: #ffc0d0; }
+body.sky-morning #remaining-time { color: #4aafc8; }
+
+#remaining-label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 2s ease;
+}
+
+body.sky-night #remaining-label,
+body.sky-predawn #remaining-label { color: #6068a0; }
+body.sky-sunrise #remaining-label,
+body.sky-golden #remaining-label,
+body.sky-dusk #remaining-label { color: rgba(255,255,255,0.6); }
+body.sky-morning #remaining-label { color: #80c0d0; }
+
+#progress-bar-container {
+  width: 100%;
+  height: 5px;
+  border-radius: 2px;
+  margin-top: 18px;
+  overflow: hidden;
+  transition: background 2s ease;
+}
+
+body.sky-night #progress-bar-container,
+body.sky-predawn #progress-bar-container { background: rgba(255,255,255,0.08); }
+body.sky-sunrise #progress-bar-container,
+body.sky-golden #progress-bar-container,
+body.sky-dusk #progress-bar-container { background: rgba(255,255,255,0.20); }
+body.sky-morning #progress-bar-container { background: rgba(160,220,235,0.20); }
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  transition: width 0.6s ease, background 2s ease;
+}
+
+body.sky-night #progress-bar,
+body.sky-predawn #progress-bar { background: #6068a0; }
+body.sky-sunrise #progress-bar { background: #ffb060; }
+body.sky-golden #progress-bar { background: #ffcc40; }
+body.sky-dusk #progress-bar { background: #ff6080; }
+body.sky-morning #progress-bar { background: #4aafc8; }
+
+#details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.detail-item {
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: background 2s ease, border-color 2s ease;
+}
+
+body.sky-night .detail-item,
+body.sky-predawn .detail-item {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+body.sky-sunrise .detail-item,
+body.sky-golden .detail-item,
+body.sky-dusk .detail-item {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.22);
+}
+body.sky-morning .detail-item {
+  background: rgba(248,253,255,0.70);
+  border: 1px solid rgba(175,220,235,0.20);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 2s ease;
+}
+
+body.sky-night .label,
+body.sky-predawn .label { color: #5058a0; }
+body.sky-sunrise .label,
+body.sky-golden .label,
+body.sky-dusk .label { color: rgba(255,255,255,0.55); }
+body.sky-morning .label { color: #90c0d0; }
+
+.detail-item span:last-child {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: color 2s ease;
+}
+
+body.sky-night .detail-item span:last-child,
+body.sky-predawn .detail-item span:last-child { color: #c4c8e8; }
+body.sky-sunrise .detail-item span:last-child,
+body.sky-golden .detail-item span:last-child,
+body.sky-dusk .detail-item span:last-child { color: #fff0e0; }
+body.sky-morning .detail-item span:last-child { color: #1a2830; }
+
+#sun-icon {
+  transition: opacity 2s ease;
+}
